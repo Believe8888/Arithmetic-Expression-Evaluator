@@ -1,0 +1,17 @@
+# CMake
+build/
+
+# Visual Studio
+.vs/
+
+# Compiled files
+*.obj
+*.o
+*.exe
+*.dll
+*.lib
+*.pdb
+
+# Editor
+.zed/
+compile_flags.txt
