@@ -74,6 +74,11 @@ namespace ArithmeticExpression {
             }
             case Punctuator::OpeningBracket: // 暗黙の乗算用
                 term *= ParseFactor();
+                // 括弧の後の暗黙の乗算
+                if (const auto* const v = tokenizer.Current<int64_t>()) {
+                    term *= *v;
+                    tokenizer.Advance();
+                }
                 continue;
             case Punctuator::ClosingBracket:
             case Punctuator::EndOfToken:
