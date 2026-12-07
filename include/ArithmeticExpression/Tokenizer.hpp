@@ -24,23 +24,19 @@ namespace ArithmeticExpression {
 
         /**
         * @brief 現在のトークンを取得する。
-        * @return const T* 現在のトークンが指定された型のトークンでない場合または、
-        *                  指し示しているトークン位置が無効な場合は nullptr を返す。
+        * @return const T* 現在のトークンが指定された型のトークンでない場合は nullptr を返す。
         */
         template <TokenT T>
         const T* Current() const {
-            if (currentTokenIndex < tokens.size()) {
-                if (const auto* const p = std::get_if<T>(&tokens[currentTokenIndex])) {
-                    return p;
-                }
+            if (const auto* const p = std::get_if<T>(&tokens[currentTokenIndex])) {
+                return p;
             }
             return nullptr;
         }
 
         /**
         * @brief 現在のトークンを返し、そのトークンを消費する
-        * @return const T* 現在のトークンが指定された型のトークンでない場合または、
-        *                  指し示しているトークン位置が無効な場合は nullptr を返す。
+        * @return const T* 現在のトークンが指定された型のトークンでない場合は nullptr を返す。
         */
         template <TokenT T>
         const T* Consume() {
@@ -52,7 +48,9 @@ namespace ArithmeticExpression {
         }
 
         void Advance() {
-            ++currentTokenIndex;
+            if (currentTokenIndex != tokens.size() - 1) {
+                ++currentTokenIndex;
+            }
         }
 
         void printTokens() const;
